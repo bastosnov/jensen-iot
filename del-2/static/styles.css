@@ -1,0 +1,90 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0d14;
+  --panel: #121824;
+  --panel-soft: #171f2d;
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #f7f8fb;
+  --muted: #8d99ac;
+  --accent: #64e6b3;
+  --accent-soft: rgba(100, 230, 179, 0.13);
+  --warning: #ffb45c;
+  --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(54, 99, 140, 0.2), transparent 30rem),
+    radial-gradient(circle at 90% 18%, rgba(100, 230, 179, 0.08), transparent 26rem),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.shell { width: min(1400px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 64px; }
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+.eyebrow, .panel-label { margin: 0 0 7px; color: var(--accent); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.045em; }
+.subtitle { margin: 8px 0 0; color: var(--muted); }
+.connection { display: flex; align-items: center; gap: 9px; margin-top: 8px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.035); color: var(--muted); font-size: .85rem; }
+.connection span:first-child { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 12px currentColor; }
+.connection.online span:first-child { background: var(--accent); }
+.connection.offline span:first-child { background: var(--danger); }
+.panel { border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); box-shadow: 0 24px 70px rgba(0,0,0,.2); }
+.hero-grid { display: grid; grid-template-columns: minmax(280px, .75fr) minmax(520px, 1.6fr); gap: 18px; }
+.temperature-card, .flow-card { padding: 24px; }
+.temperature-card.alert { border-color: rgba(255,107,107,.5); background: linear-gradient(145deg, rgba(255,107,107,.14), rgba(255,255,255,.018)); }
+.temperature-row { display: flex; align-items: baseline; gap: 8px; margin: 12px 0; }
+.temperature-row strong { font-size: clamp(3.4rem, 8vw, 6.4rem); line-height: .9; letter-spacing: -.07em; }
+.temperature-row span { color: var(--muted); font-size: 1.25rem; }
+.device-row, .limit-line { display: flex; justify-content: space-between; gap: 15px; color: var(--muted); font-size: .82rem; }
+.limit-line { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border); }
+.limit-line strong { color: var(--warning); }
+.flow-card { display: flex; flex-direction: column; justify-content: center; }
+.flow { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; color: var(--muted); }
+.flow-node, .flow-stack div { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-soft); color: var(--text); font-weight: 700; text-align: center; }
+.flow-node.accent { border-color: rgba(100,230,179,.35); color: var(--accent); background: var(--accent-soft); }
+.flow-node.warning { border-color: rgba(255,180,92,.35); color: var(--warning); }
+.flow-stack { display: grid; gap: 5px; }
+.flow-stack div { padding: 7px 10px; font-size: .75rem; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+.metrics article { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.025); }
+.metrics span { color: var(--muted); font-size: .82rem; }
+.metrics strong { font-size: 1.45rem; }
+.content-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+.chart-panel, .alerts-panel, .dlq-panel, .concepts-panel { min-height: 280px; padding: 22px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+h2 { margin: 0; font-size: 1.2rem; }
+.legend { color: var(--muted); font-size: .75rem; }
+.legend i { display: inline-block; width: 18px; margin-right: 6px; border-top: 1px dashed var(--danger); vertical-align: middle; }
+.chart { position: relative; display: flex; align-items: flex-end; gap: 5px; height: 205px; padding-top: 12px; border-bottom: 1px solid var(--border); }
+.bar { flex: 1; min-width: 4px; max-width: 28px; border-radius: 5px 5px 0 0; background: linear-gradient(to top, #2f8068, var(--accent)); transition: height .25s ease; }
+.bar.alert { background: linear-gradient(to top, #9a3c3c, var(--danger)); }
+.bar:hover::after { content: attr(data-value) " °C"; position: absolute; top: -24px; left: 50%; transform: translateX(-50%); padding: 5px 8px; border-radius: 6px; background: #030508; white-space: nowrap; font-size: .72rem; }
+.event-list { display: grid; gap: 9px; max-height: 245px; overflow: auto; }
+.event { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; padding: 12px; border: 1px solid var(--border); border-radius: 11px; background: rgba(255,255,255,.025); }
+.event strong { font-size: .86rem; }
+.event .value { color: var(--danger); font-weight: 800; }
+.event small { grid-column: 1 / -1; color: var(--muted); }
+.empty { color: var(--muted); }
+.concept { display: grid; grid-template-columns: 75px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.concept:last-child { border-bottom: 0; }
+.concept strong { color: var(--accent); }
+.concept span { color: var(--muted); line-height: 1.45; }
+
+@media (max-width: 900px) {
+  .hero-grid, .content-grid { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .flow { flex-wrap: wrap; }
+}
+
+@media (max-width: 560px) {
+  .shell { width: min(100% - 24px, 1400px); padding-top: 24px; }
+  .topbar { flex-direction: column; }
+  .metrics { grid-template-columns: 1fr; }
+  .temperature-card, .flow-card, .chart-panel, .alerts-panel, .dlq-panel, .concepts-panel { padding: 17px; }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jensen IoT Control Room</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Jensen IoT Platform</p>
+          <h1>Warehouse Control Room</h1>
+          <p class="subtitle">Stream, queue och alerts i nära realtid</p>
+        </div>
+        <div class="connection"><span id="connection-dot"></span><span id="connection-text">Ansluter…</span></div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="temperature-card panel">
+          <div class="panel-label">Senaste temperatur</div>
+          <div class="temperature-row">
+            <strong id="temperature">--.-</strong><span>°C</span>
+          </div>
+          <div class="device-row">
+            <span id="device-id">Väntar på sensor</span>
+            <span id="measurement-time">–</span>
+          </div>
+          <div class="limit-line">
+            <span>Larmgräns</span><strong>{{ temperature_limit | int }} °C</strong>
+          </div>
+        </article>
+
+        <article class="flow-card panel">
+          <div class="panel-label">Aktivt dataflöde</div>
+          <div class="flow">
+            <div class="flow-node">Sensor</div><span>→</span>
+            <div class="flow-node accent">Kafka</div><span>→</span>
+            <div class="flow-stack"><div>Dashboard</div><div>Analytics</div><div>Router</div></div><span>→</span>
+            <div class="flow-node warning">RabbitMQ</div><span>→</span>
+            <div class="flow-node">Worker</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="metrics" aria-label="Systemmätvärden">
+        <article><span>Events i stream</span><strong id="stream-length">0</strong></article>
+        <article><span>Jobb i queue</span><strong id="queue-length">0</strong></article>
+        <article><span>Behandlade alerts</span><strong id="processed-alerts">0</strong></article>
+        <article><span>Dead Letter Queue</span><strong id="dlq-length">0</strong></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="panel-label">Telemetry stream</p><h2>Senaste mätningarna</h2></div>
+            <span class="legend"><i></i>Larmgräns</span>
+          </div>
+          <div id="chart" class="chart" aria-label="Temperaturgraf"></div>
+        </article>
+
+        <article class="panel alerts-panel">
+          <div class="panel-heading"><div><p class="panel-label">Alert queue</p><h2>Behandlade larm</h2></div></div>
+          <div id="alerts" class="event-list"><p class="empty">Inga larm ännu.</p></div>
+        </article>
+
+        <article class="panel dlq-panel">
+          <div class="panel-heading"><div><p class="panel-label">Felsökning</p><h2>Dead Letter Queue</h2></div></div>
+          <div id="dlq" class="event-list"><p class="empty">DLQ är tom.</p></div>
+        </article>
+
+        <article class="panel concepts-panel">
+          <p class="panel-label">Kom ihåg</p>
+          <h2>Queue vs Stream</h2>
+          <div class="concept"><strong>Kafka</strong><span>Samma event kan läsas av dashboard, analytics och router.</span></div>
+          <div class="concept"><strong>RabbitMQ</strong><span>Ett larmjobb tas av en ledig worker.</span></div>
+        </article>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

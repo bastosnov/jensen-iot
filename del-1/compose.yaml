@@ -1,0 +1,55 @@
+name: jensen-iot-del-1
+
+services:
+  broker:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -t healthcheck -C 1 -W 1 || test $$? -eq 27"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+
+  gateway:
+    build: .
+    command: ["python", "gateway.py"]
+    environment:
+      MQTT_HOST: broker
+      DEVICE_TOKEN: warehouse-demo-token
+    depends_on:
+      broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:7000/health')"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: ["python", "api.py"]
+    environment:
+      MQTT_HOST: broker
+    ports:
+      - "8000:8000"
+    depends_on:
+      broker:
+        condition: service_healthy
+    restart: unless-stopped
+
+  sensor:
+    build: .
+    command: ["python", "sensor.py"]
+    environment:
+      GATEWAY_URL: http://gateway:7000/measurements
+      DEVICE_ID: sensor-001
+      DEVICE_TOKEN: warehouse-demo-token
+      SAMPLE_INTERVAL_SECONDS: "3"
+    depends_on:
+      gateway:
+        condition: service_healthy
+    restart: unless-stopped
