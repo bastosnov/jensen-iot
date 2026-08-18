@@ -4,7 +4,7 @@
 **Med alla fördjupningsmoment:** cirka 150 minuter.
 ## Syfte
 
-Ni ska se skillnaden mellan en stream och en queue genom att följa riktiga meddelanden.
+Du ska se skillnaden mellan en stream och en queue genom att följa riktiga meddelanden.
 
 ```text
                          ┌→ Web Dashboard
@@ -30,7 +30,7 @@ Kafka-topic `telemetry` är streamen som flera konsumentgrupper kan läsa. Rabbi
 
 ## Lärandemål
 
-Efter övningen ska ni kunna:
+Efter övningen ska du kunna:
 
 - förklara varför flera konsumenter kan läsa samma stream-event
 - använda dashboarden för att följa telemetri, kö och larm
@@ -51,7 +51,7 @@ Efter övningen ska ni kunna:
 | 60–80 min | Observera retry och Dead Letter Queue |
 | 80–90 min | Sammanfatta Kafka-, RabbitMQ- och workerflödet |
 
-Under det schemalagda passet genomför ni moment 1–4 och 6 och går sedan till sammanfattningen. Moment 5 samt 7–9 är fördjupningar som ni gör om läraren anger att det finns tid eller efter passet.
+Under det schemalagda passet genomför du moment 1–4 och 6 och går sedan till sammanfattningen. Moment 5 samt 7–9 är fördjupningar som du gör om läraren anger att det finns tid eller efter passet.
 
 ## Förberedelser
 
@@ -118,7 +118,7 @@ Avsluta loggvisningen med `Ctrl+C`; tjänsterna fortsätter köra.
 
 ### Kontrollpunkt
 
-Ni ska se:
+Du ska se:
 
 - `KAFKA telemetry` när producenten publicerar en mätning
 - samma mätning i webbdashboarden och `ANALYTICS`-loggen
@@ -149,7 +149,7 @@ docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafk
 docker compose exec kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server kafka:9092 --topic telemetry
 ```
 
-### Diskutera
+### Fundera
 
 - Varför kan både webbdashboarden och analytics läsa samma Kafka-event?
 - Vilka fält gör eventet möjligt att felsöka senare?
@@ -180,7 +180,7 @@ Kör `rabbitmqctl list_queues name messages consumers` igen i ett annat terminal
 
 Titta samtidigt på kortet **Jobb i queue** i dashboarden. Det ska öka när workern är stoppad och minska när den startas igen.
 
-### Diskutera
+### Fundera
 
 - Varför minskar kölängden?
 - Kan dashboarden läsa samma queue-jobb efter workern?
@@ -231,7 +231,7 @@ docker compose exec rabbitmq rabbitmqctl list_queues name messages consumers
 
 Dashboardens queue-räknare visar samma förändring visuellt.
 
-### Diskutera
+### Fundera
 
 - Vilken komponent producerar snabbare än nästa steg hinner med?
 - Vilka alternativ finns: fler workers, lägre sampling eller filtrering på edge?
@@ -245,7 +245,7 @@ docker compose up -d producer alert-worker
 
 ## 6. Retry och Dead Letter Queue
 
-Var femtonde mätning över 30 °C innehåller ett simulerat permanent fel. Följ workern tills ni ser `RETRY` och `DLQ`:
+Var femtonde mätning över 30 °C innehåller ett simulerat permanent fel. Följ workern tills du ser `RETRY` och `DLQ`:
 
 ```bash
 docker compose logs -f alert-worker
@@ -259,7 +259,7 @@ docker compose exec rabbitmq rabbitmqctl list_queues name messages consumers
 
 Öppna även RabbitMQ Management på `http://localhost:15672`, välj **Queues and Streams** och sedan `alert-dlq`. Samma meddelande ska visas i dashboardens panel **Dead Letter Queue**.
 
-### Diskutera
+### Fundera
 
 - Varför hjälper retry vid nätverksfel men inte vid ett permanent fel?
 - Varför flyttas jobbet undan efter tre försök?
@@ -279,13 +279,13 @@ Har jobId redan behandlats? ── ja → gör inget
 Skicka larm och spara jobId
 ```
 
-### Diskutera
+### Fundera
 
 - Var ska behandlade `jobId` sparas?
 - Hur länge behöver de sparas?
 - Varför ska samma jobb inte skicka två SMS?
 
-Detta är en designuppgift. Ni behöver inte ändra koden.
+Detta är en designuppgift. Du behöver inte ändra koden.
 
 ## 8. Fördjupning — Edge eller Cloud?
 
@@ -297,7 +297,7 @@ Placera följande ansvar på edge eller i cloud:
 - filtrera bort oförändrade värden
 - träna en analysmodell på data från alla lager
 
-Rita sedan ert flöde med samma komponenttyper som i övningen:
+Rita sedan ditt flöde med samma komponenttyper som i övningen:
 
 ```text
 Sensor → Edge/Gateway → API → Kafka ─┬→ Dashboard/Analytics
@@ -310,7 +310,7 @@ Motivera minst två tradeoffs kring latency, nätverk, kostnad och drift.
 
 Anta att en angripare kan skriva egna events till Kafka-topic `telemetry` eller lägga egna jobb i RabbitMQ.
 
-Beskriv hur ni skulle skydda ett produktionssystem med:
+Beskriv hur du skulle skydda ett produktionssystem med:
 
 - unik device identity
 - TLS
@@ -321,14 +321,14 @@ Kafka- och RabbitMQ-miljöerna i övningen är medvetet lokala och osäkrade. Ex
 
 ## Reflektionsfrågor
 
-Tänk först själv i två minuter. Jämför sedan era svar två och två. Använd observationer från Kafka, RabbitMQ, loggarna och dashboarden i era motiveringar.
+Skriv korta svar med egna ord. Använd observationer från Kafka, RabbitMQ, loggarna och dashboarden i dina motiveringar.
 
 1. Dashboarden är nere i fem minuter medan Kafka fortsätter ta emot events. Vad bör dashboarden kunna läsa när den startar igen?
 2. Två analytics-instanser använder samma Kafka-konsumentgrupp. Hur skiljer sig resultatet från om de använder var sin konsumentgrupp?
 3. RabbitMQ-kön växer samtidigt som dashboarden fortsätter visa nya mätningar. Vad säger det om var flaskhalsen finns?
 4. Workern skickar ett SMS men kraschar innan jobbet kvitteras. Hur förhindrar `jobId` att mottagaren får samma SMS två gånger?
-5. Ett jobb ligger i `alert-dlq`. Vad behöver ni kontrollera innan ni skickar tillbaka det till `alert-jobs`?
-6. Om ni bara fick övervaka ett mätvärde i systemet, vilket skulle ni välja och vilket problem skulle det hjälpa er upptäcka?
+5. Ett jobb ligger i `alert-dlq`. Vad behöver du kontrollera innan du skickar tillbaka det till `alert-jobs`?
+6. Om du bara fick övervaka ett mätvärde i systemet, vilket skulle du välja och vilket problem skulle det hjälpa dig upptäcka?
 
 ## Avsluta
 

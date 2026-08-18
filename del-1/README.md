@@ -4,7 +4,7 @@
 **Med fördjupningen om sampling:** cirka 120 minuter.
 ## Syfte
 
-Ni ska följa en temperaturmätning genom ett litet IoT-system och se vad varje komponent gör.
+Du ska följa en temperaturmätning genom ett litet IoT-system och se vad varje komponent gör.
 
 ```text
 Sensor ──HTTP──> Gateway ──MQTT──> Broker ──MQTT──> API
@@ -23,7 +23,7 @@ Gatewayn är en produktionsnära utbyggnad av Jensen IoT Platform och inte ett n
 
 ## Lärandemål
 
-Efter övningen ska ni kunna:
+Efter övningen ska du kunna:
 
 - förklara skillnaden mellan sensor, gateway, broker och API
 - förklara varför sensorn använder HTTP lokalt och gatewayn använder MQTT vidare
@@ -44,7 +44,7 @@ Efter övningen ska ni kunna:
 | 50–65 min | Testa device identity och gatewayns validering |
 | 65–75 min | Rita arkitekturen och sammanfatta |
 
-Under det schemalagda passet genomför ni moment 1–3 och 5–8. Moment 4 om sampling är en fördjupning som ni gör om läraren anger att det finns tid eller efter passet.
+Under det schemalagda passet genomför du moment 1–3 och 5–8. Moment 4 om sampling är en fördjupning som du gör om läraren anger att det finns tid eller efter passet.
 
 ## Förberedelser
 
@@ -81,7 +81,7 @@ docker compose logs -f sensor gateway api
 
 Avsluta loggvisningen med `Ctrl+C`; tjänsterna fortsätter köra.
 
-### Diskutera
+### Fundera
 
 - Vilken komponent skapar mätvärdet?
 - Vilken komponent validerar det?
@@ -105,7 +105,7 @@ Jämför fälten i API-svaret med loggarna från sensor och gateway.
 
 ### Kontrollpunkt
 
-Ni ska kunna följa samma `deviceId` genom:
+Du ska kunna följa samma `deviceId` genom:
 
 ```text
 POST /measurements
@@ -161,7 +161,7 @@ docker compose logs -f sensor
 - Hur många skickas per dygn med intervall 1 sekund?
 - När ger fler mätningar verkligt värde?
 
-Återställ gärna intervallet till `3` innan ni fortsätter.
+Återställ gärna intervallet till `3` innan du fortsätter.
 
 ## 5. Retained message
 
@@ -173,7 +173,7 @@ docker compose exec broker mosquitto_sub -h localhost -t "warehouse/telemetry/+/
 
 **Förväntat resultat:** kommandot får ett värde direkt och avslutas. Det behöver inte vänta på sensorns nästa mätning.
 
-### Diskutera
+### Fundera
 
 - Varför är detta användbart för en dashboard?
 - Varför ersätter retained message inte en historikdatabas?
@@ -201,7 +201,7 @@ docker compose up -d gateway
 docker compose logs -f gateway
 ```
 
-Vänta tills loggen visar `HTTP IN → MQTT` och avsluta sedan loggvisningen med `Ctrl+C`. Då vet ni att gatewayn har registrerat sensorn innan nästa test.
+Vänta tills loggen visar `HTTP IN → MQTT` och avsluta sedan loggvisningen med `Ctrl+C`. Då vet du att gatewayn har registrerat sensorn innan nästa test.
 
 ### Sensorstatus utan MQTT
 
@@ -215,7 +215,7 @@ docker compose stop sensor
 
 **Förväntat resultat:** gatewayn publicerar `warehouse/status/sensor-001 offline` efter timeout.
 
-Starta sensorn igen innan ni fortsätter:
+Starta sensorn igen innan du fortsätter:
 
 ```bash
 docker compose start sensor
@@ -238,7 +238,7 @@ docker compose logs -f gateway
 
 **Förväntat resultat:** gatewayn skriver `REJECT fel token` och skickar inte mätningen vidare.
 
-### Diskutera
+### Fundera
 
 - Varför räcker inte ett `deviceId` som skydd?
 - Varför är en gemensam demo-token sämre än en unik identitet per enhet?
@@ -268,12 +268,12 @@ Markera även:
 
 ## Reflektionsfrågor
 
-Tänk först själv i två minuter. Jämför sedan era svar två och två. Motivera alltid svaret utifrån flödet ni har observerat.
+Skriv korta svar med egna ord. Motivera dem utifrån flödet du har observerat.
 
 1. Internetförbindelsen försvinner i tio minuter. Vilken komponent bör buffra mätningarna, och varför?
 2. En dashboard startar efter att sensorn redan har skickat flera värden. Vad får dashboarden genom retained message, och vilken information saknas fortfarande?
 3. Två fysiska sensorer använder av misstag samma `deviceId`. Vilka problem kan det skapa i API:t och dashboarden?
-4. Lagret växer från en till tusen sensorer. Vad behöver ni ta hänsyn till innan ni väljer samplingsintervall?
+4. Lagret växer från en till tusen sensorer. Vad behöver du ta hänsyn till innan du väljer samplingsintervall?
 5. API:t är tillfälligt nere men Mosquitto och gatewayn fungerar. Vilken data kan systemet fortfarande ta emot, och vad krävs för att inget viktigt ska förloras?
 
 ## Avsluta
